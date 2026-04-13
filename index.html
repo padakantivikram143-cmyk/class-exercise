@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Practice</title>
+  <style>
+    table, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="mainHeading">Hello</h1>
+  <p id="para">this is paragraph.</p>
+
+  <p id="info">this is normal text.</p>
+
+  <p class="note">Note 1</p>
+  <p class="note">Note 2</p>
+
+  <div id="container">
+    <p>This is the original paragraph.</p>
+  </div>
+
+  <img id="myImage" src="image1.jpg" alt="Old Image" width="200">
+
+  <h1 id="main-heading">Welcome </h1>
+  <p class="description">Learning DOM is fun!</p>
+  <button>Click me</button>
+  <button>Don't click me</button>
+  <div><span style="display:none">This is a span inside a div</span></div>
+
+  <script>
+  
+    document.getElementById("mainHeading").textContent = "Welcome to my page!";
+    document.getElementById("para").style.color = "green";
+
+    document.getElementById("info").innerHTML = "<strong>This is bold text now!</strong>";
+
+    const notes = document.getElementsByClassName("note");
+    for (let i = 0; i < notes.length; i++) {
+      notes[i].style.fontStyle = "italic";
+    }
+
+    const newPara = document.createElement("p");
+    newPara.textContent = "This paragraph was added using JavaScript!";
+    document.getElementById("container").appendChild(newPara);
+
+    document.getElementById("myImage").src = "image3.jpg";
+
+    const heading = document.getElementById("main-heading");
+    console.log("innerText:", heading.innerText);
+    heading.innerHTML = "Welcome <span>Student</span>";
+
+    const desc = document.getElementsByClassName("description")[0];
+    desc.textContent = "DOM is powerful";
+    desc.style.color = "blue";
+
+    const buttons = document.querySelectorAll("button");
+    buttons[1].innerText = "Clicked!";
+
+    const span = document.querySelector("div span");
+    console.log("innerText:", span.innerText);
+    console.log("textContent:", span.textContent);
+
+    const table = document.createElement("table");
+    for (let i = 1; i <= 5; i++) {
+      const row = document.createElement("tr");
+      for (let j = 1; j <= 5; j++) {
+        const cell = document.createElement("td");
+        cell.textContent = `${i},${j}`;
+        row.appendChild(cell);
+      }
+      table.appendChild(row);
+    }
+    document.body.appendChild(table);
+  </script>
+
+</body>
+</html>
